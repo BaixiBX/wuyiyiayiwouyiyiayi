@@ -1,0 +1,570 @@
+--[[ discord.gg/ronix ]]
+--[[ discord.gg/ronix ]]
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+local Window = WindUI:CreateWindow({
+    Title = "Baixi中心",
+    Icon = "door-open",
+    Author = "白皙出品，必属精品",
+    Folder = "CloudHub",
+    Size = UDim2.fromOffset(580, 460),
+    Transparent = true,
+    Theme = "Dark",
+    Resizable = true,
+    SideBarWidth = 200,
+    Background = "", -- rbxassetid only
+    BackgroundImageTransparency = 0.42,
+    HideSearchBar = true,
+    ScrollBarEnabled = false,
+    User = {
+        Enabled = true,
+        Anonymous = true,
+        Callback = function()
+            print("clicked")
+        end,
+    },
+})
+
+
+
+local Tab = Window:Tab({
+    Title = "通用功能",
+    Icon = "bird",
+    Locked = false,
+})
+local Button = Tab:Button({
+    Title = "DEX V3",
+    Desc = "开发者必备",
+    Locked = false,
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/BaixiBX/baixi-DEX-V3/refs/heads/main/dex%20on%20pc.txt"))()
+    end
+})
+
+local Button = Tab:Button({
+    Title = "Spy",
+    Desc = "抓包工具",
+    Locked = false,
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/BaixiBX/baixiSPY/a9fe20a51ec6074820087ce26046ea86230a7599/Spy.txt"))()
+    end
+})
+
+local Button = Tab:Button({
+    Title = "获取玩家位置脚本",
+    Desc = "开发者",
+    Locked = false,
+    Callback = function()
+        pcall(function()
+	local Players = game:GetService("Players")
+	local LocalPlayer = Players.LocalPlayer
+	local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+	-- 存储位置
+	local savedPosition = nil
+
+	-- 创建 ScreenGui
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "PlayerPosGui"
+	screenGui.ResetOnSpawn = false
+	screenGui.Parent = PlayerGui
+
+	-- 创建主面板 Frame
+	local mainFrame = Instance.new("Frame")
+	mainFrame.Size = UDim2.new(0, 260, 0, 260)
+	mainFrame.Position = UDim2.new(0, 30, 0, 150)
+	mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	mainFrame.BorderSizePixel = 0
+	mainFrame.Active = true
+	mainFrame.Draggable = true
+	mainFrame.Parent = screenGui
+
+	-- 作者标签
+	local authorLabel = Instance.new("TextLabel")
+	authorLabel.Size = UDim2.new(1, -10, 0, 25)
+	authorLabel.BackgroundTransparency = 1
+	authorLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	authorLabel.Font = Enum.Font.SourceSansBold
+	authorLabel.TextSize = 20
+	authorLabel.Text = "白皙大帝制作"
+	authorLabel.TextStrokeTransparency = 0.7
+	authorLabel.TextStrokeColor3 = Color3.fromRGB(0, 255, 0)
+	authorLabel.Parent = mainFrame
+
+	-- 按钮布局
+	local uiList = Instance.new("UIListLayout")
+	uiList.FillDirection = Enum.FillDirection.Vertical
+	uiList.SortOrder = Enum.SortOrder.LayoutOrder
+	uiList.Padding = UDim.new(0, 6)
+	uiList.Parent = mainFrame
+
+	-- 坐标显示标签
+	local coordLabel = Instance.new("TextLabel")
+	coordLabel.Size = UDim2.new(1, -10, 0, 30)
+	coordLabel.BackgroundTransparency = 1
+	coordLabel.TextColor3 = Color3.new(0, 1, 0)
+	coordLabel.Font = Enum.Font.SourceSans
+	coordLabel.TextSize = 18
+	coordLabel.Text = "当前位置：无"
+	coordLabel.Parent = mainFrame
+
+	-- 快速创建按钮函数
+	local function createButton(text, callback)
+		local btn = Instance.new("TextButton")
+		btn.Size = UDim2.new(1, -10, 0, 35)
+		btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+		btn.TextColor3 = Color3.new(1, 1, 1)
+		btn.Font = Enum.Font.SourceSansBold
+		btn.TextSize = 18
+		btn.Text = text
+		btn.Parent = mainFrame
+		btn.MouseButton1Click:Connect(callback)
+		return btn
+	end
+
+	-- 📍 获取当前位置
+	createButton("📍 获取当前位置", function()
+		local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+		local hrp = char:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			local pos = hrp.Position
+			local text = string.format("X=%.2f, Y=%.2f, Z=%.2f", pos.X, pos.Y, pos.Z)
+			coordLabel.Text = "当前位置：" .. text
+			print("[坐标获取] " .. text)
+		end
+	end)
+
+	-- 💾 保存当前位置
+	createButton("💾 保存当前位置", function()
+		local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+		local hrp = char:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			savedPosition = hrp.Position
+			print("[坐标保存] " .. tostring(savedPosition))
+		end
+	end)
+
+	-- 🚀 传送到保存点
+	createButton("🚀 传送到保存点", function()
+		if savedPosition then
+			local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+			local hrp = char:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				hrp.CFrame = CFrame.new(savedPosition)
+				print("[传送] 已传送回保存位置")
+			end
+		else
+			warn("请先保存位置")
+		end
+	end)
+
+	-- 📋 复制坐标（仅限 PC）
+	createButton("📋 复制坐标（PC）", function()
+		local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+		local hrp = char:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			local pos = hrp.Position
+			local str = string.format("%.2f, %.2f, %.2f", pos.X, pos.Y, pos.Z)
+			if setclipboard then
+				setclipboard(str)
+				print("[复制] 坐标已复制：" .. str)
+			else
+				warn("平台不支持复制")
+			end
+		end
+	end)
+
+	-- 📌 传送到指定坐标（固定位置）
+	createButton("📌 传送到指定坐标", function()
+		local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+		local hrp = char:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			local fixedPos = Vector3.new(1669.63, -29.07, -930.63)
+			hrp.CFrame = CFrame.new(fixedPos)
+			print("[传送] 到指定坐标")
+		end
+	end)
+
+	-- 🔘 打开/关闭控制按钮
+	local toggleButton = Instance.new("TextButton")
+	toggleButton.Size = UDim2.new(0, 100, 0, 35)
+	toggleButton.Position = UDim2.new(0, 20, 0, 100)
+	toggleButton.Text = "关闭面板"
+	toggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+	toggleButton.TextColor3 = Color3.new(1, 1, 1)
+	toggleButton.Font = Enum.Font.SourceSansBold
+	toggleButton.TextSize = 18
+	toggleButton.Parent = screenGui
+	toggleButton.Draggable = true
+	toggleButton.Active = true
+
+	local isOpen = true
+	toggleButton.MouseButton1Click:Connect(function()
+		isOpen = not isOpen
+		mainFrame.Visible = isOpen
+		toggleButton.Text = isOpen and "关闭面板" or "打开面板"
+	end)
+end)
+    end
+})
+
+local Toggle = Tab:Toggle({
+    Title = "无限跳跃",
+    Desc = "开启后可无限跳跃",
+    Type = "Checkbox",
+    Default = false,
+    Callback = function(state)
+        print("Toggle Activated" .. tostring(state))
+        local player = game.Players.LocalPlayer
+        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if state then
+            -- 开启无限跳跃
+            if not _G.InfiniteJumpConnection then
+                _G.InfiniteJumpConnection = game:GetService("UserInputService").JumpRequest:Connect(function()
+                    if humanoid then
+                        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+                    end
+                end)
+            end
+        else
+            -- 关闭无限跳跃
+            if _G.InfiniteJumpConnection then
+                _G.InfiniteJumpConnection:Disconnect()
+                _G.InfiniteJumpConnection = nil
+            end
+        end
+    end
+})
+
+local Slider = Tab:Slider({
+    Title = "移动速度控制",
+    Step = 0.1, -- 支持小数速度
+    Value = {
+        Min = 20,
+        Max = 1000,
+        Default = 18,
+    },
+    Callback = function(value)
+        local player = game.Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+        local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = value
+        end
+    end
+})
+
+local Toggle = Tab:Toggle({
+    Title = "玩家绿色高亮",
+    Desc = "开启后加载高亮脚本，关闭时移除",
+    Type = "Checkbox",
+    Default = false,
+    Callback = function(state)
+        if state then
+            -- 替换为你新的远程脚本链接
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/BaixiBX/sdfasgdfsgdfsgdfgdsf/refs/heads/main/%E7%8E%A9%E5%AE%B6%E9%AB%98%E5%85%89%E7%BB%BF%E8%89%B2.txt"))()
+        else
+            -- 清理 Character 中所有 Highlight
+            for _, player in ipairs(game:GetService("Players"):GetPlayers()) do
+                local char = player.Character
+                if char then
+                    for _, obj in ipairs(char:GetChildren()) do
+                        if obj:IsA("Highlight") then
+                            obj:Destroy()
+                        end
+                    end
+                end
+            end
+            print("高亮已关闭并清除")
+        end
+    end
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local function setNoclip(state)
+    local character = player.Character
+    if not character then return end
+
+    for _, part in pairs(character:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.CanCollide = not state
+        end
+    end
+end
+
+local noclipRunning = false
+local noclipConnection
+
+local Toggle = Tab:Toggle({
+    Title = "穿墙模式 (Noclip)",
+    Desc = "开启后角色可以穿墙，关闭恢复正常",
+    Type = "Checkbox",
+    Default = false,
+    Callback = function(state)
+        print("穿墙 Toggle 状态: " .. tostring(state))
+        noclipRunning = state
+
+        if noclipRunning then
+            setNoclip(true)
+
+            -- 为了防止有脚本恢复碰撞，我们持续每帧强制noclip
+            noclipConnection = game:GetService("RunService").Stepped:Connect(function()
+                if player.Character then
+                    for _, part in pairs(player.Character:GetDescendants()) do
+                        if part:IsA("BasePart") then
+                            part.CanCollide = false
+                        end
+                    end
+                end
+            end)
+        else
+            -- 关闭noclip，恢复碰撞
+            if noclipConnection then
+                noclipConnection:Disconnect()
+                noclipConnection = nil
+            end
+            setNoclip(false)
+        end
+    end
+})
+
+
+local Tab = Window:Tab({
+    Title = "速度传奇",
+    Icon = "bird",
+    Locked = false,
+})
+
+local teleporting = false -- 状态变量
+local teleportThread = nil -- 协程线程引用
+
+local Toggle = Tab:Toggle({
+    Title = "城市模型传送",
+    Desc = "每秒传送到City目录下的模型",
+    Type = "Checkbox",
+    Default = false,
+    Callback = function(state) 
+        teleporting = state
+        print("Toggle Activated: " .. tostring(state))
+        
+        if teleporting then
+            -- 开启传送协程
+            teleportThread = coroutine.create(function()
+                local Players = game:GetService("Players")
+                local player = Players.LocalPlayer
+                local orbFolder = workspace.Parent:GetService("Workspace"):WaitForChild("orbFolder"):WaitForChild("City")
+
+                while teleporting do
+                    for _, model in pairs(orbFolder:GetChildren()) do
+                        if not teleporting then break end
+                        if model:IsA("Model") then
+                            local part = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart")
+                            if part then
+                                local character = player.Character or player.CharacterAdded:Wait()
+                                local hrp = character:FindFirstChild("HumanoidRootPart")
+                                if hrp then
+                                    hrp.CFrame = part.CFrame + Vector3.new(0, 5, 0)
+                                end
+                                wait(1)
+                            end
+                        end
+                    end
+                    wait(1)
+                end
+            end)
+            coroutine.resume(teleportThread)
+        else
+            -- 关闭传送协程
+            teleportThread = nil
+        end
+    end
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local workspaceService = workspace.Parent:GetService("Workspace")
+local hoopsFolder = workspaceService:WaitForChild("Hoops")
+
+local hoopList = {}
+
+for _, item in ipairs(hoopsFolder:GetChildren()) do
+    if item.Name == "Hoop" then
+        local targetPart = nil
+        if item:IsA("Model") and item.PrimaryPart then
+            targetPart = item.PrimaryPart
+        elseif item:IsA("BasePart") then
+            targetPart = item
+        else
+            targetPart = item:FindFirstChildWhichIsA("BasePart")
+        end
+
+        if targetPart then
+            table.insert(hoopList, targetPart)
+        end
+    end
+end
+
+local humanoidRootPart = nil
+local running = false
+local teleportCoroutine
+
+local function updateCharacterParts(char)
+    humanoidRootPart = char:WaitForChild("HumanoidRootPart")
+end
+
+-- 监听角色加载和重生，更新HumanoidRootPart引用
+if player.Character then
+    updateCharacterParts(player.Character)
+end
+player.CharacterAdded:Connect(updateCharacterParts)
+
+local Toggle = Tab:Toggle({
+    Title = "自动传送Hoops",
+    Desc = "开启后自动循环传送到所有Hoop",
+    Icon = "bird",
+    Type = "Checkbox",
+    Default = false,
+    Callback = function(state)
+        print("Toggle Activated " .. tostring(state))
+        running = state
+
+        if running then
+            if teleportCoroutine == nil or coroutine.status(teleportCoroutine) == "dead" then
+                teleportCoroutine = coroutine.create(function()
+                    while running do
+                        if humanoidRootPart then
+                            for _, hoopPart in ipairs(hoopList) do
+                                if not running then break end
+                                humanoidRootPart.CFrame = hoopPart.CFrame + Vector3.new(0, 3, 0)
+                                wait(2)
+                            end
+                        else
+                            wait(0.1)  -- 等待角色加载
+                        end
+                    end
+                end)
+                coroutine.resume(teleportCoroutine)
+            end
+        else
+            -- running=false时，协程自动结束
+        end
+    end
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local function teleportToTarget()
+    local character = player.Character or player.CharacterAdded:Wait()
+    local hrp = character:WaitForChild("HumanoidRootPart")
+    local target = workspace.Parent:GetService("Workspace"):WaitForChild("jungleChest"):WaitForChild("circleInner")
+
+    if hrp and target then
+        hrp.CFrame = target.CFrame + Vector3.new(0, 3, 0) -- 上方偏移防止卡住
+    end
+end
+
+-- 创建按钮
+local Button = Tab:Button({
+    Title = "传送到每日宝箱",
+    Desc = "点击后立即传送到 jungleChest.circleInner",
+    Callback = function()
+        teleportToTarget()
+    end
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local raceMaps = workspace.Parent:GetService("Workspace"):WaitForChild("raceMaps")
+
+local finishParts = {
+	raceMaps:WaitForChild("Desert"):WaitForChild("finishPart"),
+	raceMaps:WaitForChild("Grassland"):WaitForChild("finishPart"),
+	raceMaps:WaitForChild("Magma"):WaitForChild("finishPart"),
+}
+
+local triggered = {}
+local running = false
+local detectCoroutine
+
+local function getCharacter()
+	local char = player.Character
+	if not char or not char:FindFirstChild("HumanoidRootPart") then
+		char = player.CharacterAdded:Wait()
+	end
+	return char
+end
+
+local function detectTouchInterest()
+	while running do
+		local char = getCharacter()
+		local hrp = char:WaitForChild("HumanoidRootPart")
+
+		for _, part in ipairs(finishParts) do
+			if not triggered[part] then
+				local touch = part:FindFirstChild("TouchInterest") or part:FindFirstChildWhichIsA("TouchTransmitter")
+				if touch then
+					hrp.CFrame = part.CFrame + Vector3.new(0, 2, 0)
+					triggered[part] = true
+					print("已触发触碰：" .. part:GetFullName())
+				end
+			end
+		end
+
+		wait(0.5)
+	end
+end
+
+local Toggle = Tab:Toggle({
+	Title = "自动比赛",
+	Desc = "开启后自动检测并触发，关闭停止",
+	Type = "Checkbox",
+	Default = false,
+	Callback = function(state)
+		running = state
+		print("Toggle 状态: ", state)
+		if running then
+			-- 清除之前记录，让它重新检测
+			triggered = {}
+
+			-- 启动检测协程
+			if not detectCoroutine or coroutine.status(detectCoroutine) == "dead" then
+				detectCoroutine = coroutine.create(detectTouchInterest)
+				coroutine.resume(detectCoroutine)
+			end
+		end
+	end
+})
+
+local autoJoinEnabled = false
+local raceThread = nil
+
+local Toggle = Tab:Toggle({
+    Title = "自动加入比赛",
+    Desc = "每60秒尝试加入一次比赛",
+    Type = "Checkbox",
+    Default = false,
+    Callback = function(state)
+        autoJoinEnabled = state
+        print("自动加入功能已" .. (state and "开启" or "关闭"))
+
+        if autoJoinEnabled then
+            raceThread = coroutine.create(function()
+                local ReplicatedStorage = game:GetService("ReplicatedStorage")
+                local raceEvent = ReplicatedStorage:WaitForChild("rEvents"):WaitForChild("raceEvent")
+
+                while autoJoinEnabled do
+                    raceEvent:FireServer("joinRace")
+                    print("[✓] 已发送加入请求，时间：" .. os.date("%X"))
+                    wait(60)
+                end
+            end)
+            coroutine.resume(raceThread)
+        end
+    end
+})
+
+
